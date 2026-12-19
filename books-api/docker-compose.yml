@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  library:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      COUNTER_URL: http://counter-service:4000
+    depends_on:
+      - counter-service
+    networks:
+      - app-network
+
+  counter-service:
+    build: ./counter-service
+    ports:
+      - "4000:4000"
+    volumes:
+      - counter-data:/app/data
+    networks:
+      - app-network
+
+volumes:
+  counter-data:
+
+networks:
+  app-network:
+    driver: bridge
